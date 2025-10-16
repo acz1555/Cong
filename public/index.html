@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro y Pago de Congreso</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    
+    <div id="loginView" class="view-container active-view">
+        <div class="login-container">
+            <div class="user-icon"></div>
+            <form id="loginForm">
+                <input type="text" id="usuario" placeholder="Usuario" required>
+                <input type="password" id="contrasena" placeholder="Contraseña" required>
+                <button type="submit" class="btn-primary">INICIAR SESION</button>
+            </form>
+            <div class="options">
+                <button type="button" id="btnVentanilla" class="btn-secondary">+ Ventanilla</button>
+                <button type="button" id="btnCongresista" class="btn-secondary">+ Congresista</button>
+                <a href="#" class="forgot-password">¿Olvidé contraseña?</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="registerView" class="view-container hidden-view">
+        <button type="button" class="btn-back" onclick="showView('loginView')">← Regresar</button>
+        <div class="form-header">
+            <h2>Nuevo congresista</h2>
+            <div class="underline"></div>
+        </div>
+        <form id="formNuevoCongresista" class="two-column-form">
+            
+            <div class="input-group">
+                <input type="text" id="nombre" placeholder="Nombre" required>
+                <input type="text" id="apellidos" placeholder="Apellidos" required>
+                <select id="licenciatura" required>
+                    <option value="" disabled selected>Licenciatura</option>
+                    <option value="ingSistemas">Ingeniería de Sistemas</option>
+                    <option value="arq">Arquitectura</option>
+                </select>
+                <button type="button" id="btnAddFields" class="btn-add-fields">+ Agregar más campos</button>
+            </div>
+            
+            <div class="input-group">
+                <div class="input-with-help">
+                    <input type="text" id="nombreCongreso" placeholder="Nombre del congreso" required>
+                    <span class="help-icon" onclick="showHelpModal('helpCongreso')">?</span>
+                </div>
+                <div class="input-with-help">
+                    <input type="password" id="nuevaContrasena" placeholder="Nueva contraseña" required>
+                    <span class="help-icon" onclick="showHelpModal('helpContrasena')">?</span>
+                </div>
+                <input type="password" id="repiteContrasena" placeholder="Repite contraseña" required>
+                
+                <div id="dynamic-fields-container">
+                    <div id="group-institucion" class="input-group-dynamic">
+                        <input type="text" id="institucion" placeholder="Institución" class="dynamic-input">
+                        <div class="dynamic-actions">
+                            <span class="remove-icon" onclick="showDeleteConfirm('institucion')">❌</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="verificarContrasena" class="error-message" style="display: none;">Verifica contraseña</div>
+            </div>
+
+            <div class="form-actions-full">
+                <button type="submit" class="btn-primary">Guardar</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="ventanillaView" class="view-container hidden-view">
+        <button type="button" class="btn-back" onclick="showView('loginView')">← Regresar</button>
+        <div class="form-header">
+            <h2>Registro usuario</h2>
+            <div class="underline"></div>
+        </div>
+        <form id="formVentanilla" class="two-column-form">
+            
+            <div class="input-group">
+                <input type="text" id="vt-nombre" placeholder="Nombre" required>
+                <select id="vt-licenciatura" required>
+                    <option value="" disabled selected>Licenciatura</option>
+                </select>
+                <select id="vt-congreso" required>
+                    <option value="" disabled selected>Congreso</option>
+                </select>
+                <input type="text" id="vt-congresista" placeholder="Congresista" readonly>
+                <button type="submit" class="btn-primary">Guardar</button>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" id="vt-costo" placeholder="Costo" value="$1200" readonly>
+                <input type="text" id="vt-pagoEfectivo" placeholder="Pago - Efectivo" required>
+                <input type="text" id="vt-cambio" placeholder="Cambio" readonly>
+                
+                <button type="button" id="btnImprimirTicket" class="btn-primary btn-ticket">Imprimir ticket</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="modalResponse" class="modal">
+        <div class="modal-content modal-response">
+            <span class="close-button" onclick="closeModal('modalResponse')">&times;</span>
+            <p id="modalMessageContainer" class="message-box-colored"></p>
+            <div id="modalActions" class="actions"></div>
+        </div>
+    </div>
+    
+    <div id="helpCongreso" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('helpCongreso')">&times;</span>
+            <p>
+                Los nuevos campos, pueden ser importantes para poder conocer las especificaciones de los congresos,
+                algunos campos pueden ser la Institución, horario, costo, lugar etc.
+            </p>
+        </div>
+    </div>
+
+    <div id="modalConfirmDelete" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('modalConfirmDelete')">&times;</span>
+            <p>¿Estás seguro de eliminar el nuevo campo?</p>
+            <div class="actions">
+                <button id="btnConfirmDelete" class="btn-primary">Eliminar</button>
+                <button class="btn-secondary" onclick="closeModal('modalConfirmDelete')">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
